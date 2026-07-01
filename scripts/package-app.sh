@@ -12,6 +12,9 @@ export CLANG_MODULE_CACHE_PATH="${CLANG_MODULE_CACHE_PATH:-$ROOT_DIR/.build/clan
 mkdir -p "$CLANG_MODULE_CACHE_PATH"
 
 BUILD_ARGS=(-c release)
+if [[ "${APP_UNINSTALLER_SWIFTPM_DISABLE_SANDBOX:-0}" == "1" || "${APPSWEEP_SWIFTPM_DISABLE_SANDBOX:-0}" == "1" ]]; then
+    BUILD_ARGS+=(--disable-sandbox)
+fi
 if [[ -n "${APP_UNINSTALLER_SDK:-}" ]]; then
     BUILD_ARGS+=(--sdk "$APP_UNINSTALLER_SDK")
 elif [[ -n "${APPSWEEP_SDK:-}" ]]; then
@@ -53,4 +56,3 @@ else
 fi
 
 echo "Created: $APP_DIR"
-
