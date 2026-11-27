@@ -35,6 +35,9 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
     let appMenuItem = NSMenuItem()
     let appMenu = NSMenu(title: "AppSweep")
 
+    appMenu.addItem(AppUpdater.shared.makeMenuItem())
+    appMenu.addItem(.separator())
+
     appMenu.addItem(
       NSMenuItem(
         title: "退出 AppSweep",

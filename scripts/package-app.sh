@@ -11,7 +11,7 @@ RESOURCES_DIR="$CONTENTS_DIR/Resources"
 export CLANG_MODULE_CACHE_PATH="${CLANG_MODULE_CACHE_PATH:-$ROOT_DIR/.build/clang-module-cache}"
 mkdir -p "$CLANG_MODULE_CACHE_PATH"
 
-BUILD_ARGS=(-c release)
+BUILD_ARGS=(--build-system native -c release)
 if [[ "${APP_UNINSTALLER_SWIFTPM_DISABLE_SANDBOX:-0}" == "1" || "${APPSWEEP_SWIFTPM_DISABLE_SANDBOX:-0}" == "1" ]]; then
     BUILD_ARGS+=(--disable-sandbox)
 fi
@@ -22,7 +22,7 @@ elif [[ -n "${APPSWEEP_SDK:-}" ]]; then
 fi
 
 cd "$ROOT_DIR"
-swift build "${BUILD_ARGS[@]}"
+swift build "${BUILD_ARGS[@]}" --product AppUninstaller
 BIN_DIR="$(swift build "${BUILD_ARGS[@]}" --show-bin-path)"
 
 if [[ ! -f "$ROOT_DIR/Resources/AppIcon.icns" ]]; then
@@ -38,6 +38,9 @@ install -m 644 "$ROOT_DIR/Resources/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
 
 BUNDLE_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$CONTENTS_DIR/Info.plist")"
 SIGNING_IDENTITY="${APP_UNINSTALLER_SIGNING_IDENTITY:--}"
+
+zsh "$ROOT_DIR/scripts/embed-sparkle.sh" "$APP_DIR" "$BIN_DIR" "$SIGNING_IDENTITY"
+install -m 644 "$ROOT_DIR/Resources/Sparkle-LICENSE.txt" "$RESOURCES_DIR/Sparkle-LICENSE.txt"
 
 if [[ "$SIGNING_IDENTITY" == "-" ]]; then
     codesign \

@@ -1,0 +1,8 @@
+{
+  "repository": "Wentao-Zhao/appsweep",
+  "app_name": "AppSweep",
+  "target": "AppUninstaller",
+  "key_account": "mac-app-updates.com.local.AppSweep",
+  "sparkle_version": "2.10.1",
+  "source_repository": "Wentao-Zhao/appsweep"
+}
